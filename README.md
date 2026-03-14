@@ -46,7 +46,7 @@ Sanara runs as a GitHub Action on pull request events:
 
 ## Workflow Configuration
 
-The Sanara action is configured in [`.github/workflows/sanara.yml`](.github/workflows/sanara.yml):
+The Sanara action is configured in [`.github/workflows/sanara.yml`](.github/workflows/sanara.yml). It triggers on pull requests, manual dispatch, and pushes to `main`:
 
 ```yaml
 - uses: MayurP16/sanara@v0.1.0a3
@@ -55,11 +55,11 @@ The Sanara action is configured in [`.github/workflows/sanara.yml`](.github/work
     plan_required: "false"       # Set to "true" to require terraform plan (needs AWS creds)
     allow_agentic: "false"       # Enable agentic LLM-assisted remediation
     llm_context_mode: "module"   # Context mode for LLM: "module" or "file"
-    llm_provider: "openai"       # LLM provider: "openai" or "anthropic"
-    anthropic_model: "claude-sonnet-4-6"
-    openai_model: "gpt-4o"
-    agentic_max_attempts: "5"
-    artifacts_dir: "artifacts"
+    # llm_provider: "openai"     # LLM provider: "openai" or "anthropic" (optional)
+    # anthropic_model: "claude-sonnet-4-6"  # (optional)
+    # openai_model: "gpt-4o"                # (optional)
+    # agentic_max_attempts: "5"             # (optional)
+    # artifacts_dir: "artifacts"            # (optional, defaults to "artifacts")
     log_level: "INFO"
   env:
     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
