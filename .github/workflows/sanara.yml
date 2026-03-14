@@ -33,7 +33,7 @@ jobs:
       #     aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
       #     aws-region: us-east-1
 
-      - uses: MayurP16/sanara@sanara-action
+      - uses: MayurP16/sanara@v0.1.0a3
         with:
           allow_agentic: "false"
           publish_dry_run: "false"
