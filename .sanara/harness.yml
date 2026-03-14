@@ -3,20 +3,9 @@ runs:
   - name: root
     working_dir: .
     init:
-      backend: true
+      backend: false
       args:
         - -input=false
-      backend_config:
-        bucket: terraform-sbx-state
-        key: terraform-sample-module/terraform.tfstate
-        region: us-east-1
-        dynamodb_table: terraform-locks
     validate:
       args:
         - -no-color
-    plan:
-      refresh: true
-      args:
-        - -input=false
-        - -no-color
-        - -out=tfplan
